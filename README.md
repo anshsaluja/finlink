@@ -112,11 +112,11 @@ For a full backend integration smoke test, first start the infrastructure, apply
 python3 scripts/smoke_mock_banks.py
 ```
 
-The smoke test creates isolated **synthetic** connections for both mock institutions, waits for synchronization, and validates accounts, transaction pagination, and stable transaction identities. GitHub Actions executes this flow against Docker infrastructure on `dev`.
+The smoke test creates isolated **synthetic** connections for both mock institutions, waits for synchronization, and validates accounts, transaction pagination, and stable transaction identities. GitHub Actions executes this flow against Docker infrastructure on pushes and pull requests to `main` and `dev`.
 
 ## Configuration and safety
 
-The backend defaults to local-only development values: PostgreSQL at `localhost:5432`, Kafka at `localhost:9092`, and HTTP on port `8080`. Supported backend settings include `FINLINK_HTTP_ADDR`, `FINLINK_DATABASE_URL`, `FINLINK_KAFKA_BROKERS`, `FINLINK_KAFKA_SYNC_TOPIC`, `FINLINK_KAFKA_DLQ_TOPIC`, `FINLINK_KAFKA_CONSUMER_GROUP`, `FINLINK_SYNC_MAX_ATTEMPTS`, and `FINLINK_SYNC_RETRY_BACKOFF`.
+The backend defaults to development values: PostgreSQL at `localhost:5432`, Kafka at `localhost:9092`, and HTTP on port `8080`. Supported backend settings include `FINLINK_HTTP_ADDR`, `FINLINK_DATABASE_URL`, `FINLINK_KAFKA_BROKERS`, `FINLINK_KAFKA_SYNC_TOPIC`, `FINLINK_KAFKA_DLQ_TOPIC`, `FINLINK_KAFKA_CONSUMER_GROUP`, `FINLINK_SYNC_MAX_ATTEMPTS`, and `FINLINK_SYNC_RETRY_BACKOFF`.
 
 The Compose configuration uses example local database credentials and exposes development ports. **Do not expose this stack directly to the public internet.** It is a mock-data engineering demo, not a production banking integration or an authenticated multi-tenant service.
 
@@ -126,7 +126,3 @@ The Compose configuration uses example local database credentials and exposes de
 - **Sync stays queued:** Confirm the worker is running and the Kafka topics exist. Inspect the API and worker terminal logs.
 - **Dashboard cannot reach API:** Check `curl http://localhost:8080/health` and the dashboard's `VITE_API_BASE_URL`.
 - **Start fresh (deletes local database data):** `docker compose down -v`, then repeat setup. Do not run this if you need to preserve your local data.
-
-## Project status
-
-The application and automated mock-bank integration tests are implemented and passing on the `dev` branch. Manual visual verification on a developer machine is a separate acceptance step. No public deployment is required to run or evaluate the project.
